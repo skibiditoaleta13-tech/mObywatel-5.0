@@ -388,6 +388,11 @@ function saveData(options) {
   if (!silent) {
     if (ok) {
       alert("Zapisano dane.");
+      var embedded = new URLSearchParams(location.search).get("embed") === "1";
+      var activeTab = document.querySelector('.pd-tab[aria-selected="true"]');
+      if (!embedded && activeTab && activeTab.id === "mdowod-tab") {
+        location.href = "dowod.html";
+      }
     } else if (lastError) {
       alert("Nie zapisano danych: " + lastError);
     } else {

@@ -4,7 +4,7 @@
       return;
     }
 
-    const bgUrl = "/assets/dowod/mid_background_main.webp";
+    const bgUrl = "assets/dowod/mid_background_main.webp";
     const cache = await caches.open("mobywatel-v3");
 
     const cached = await cache.match(bgUrl);
@@ -30,29 +30,6 @@
 
     img.src = bgUrl;
   } catch (err) {
-  }
-})();
-
-(async function preloadIcon() {
-  try {
-    if (!('caches' in window)) {
-      return;
-    }
-
-    const iconUrl = "/assets/icons/b009_check_mark_v3.svg";
-    const cache = await caches.open("icons-v3");
-
-    const cached = await cache.match(iconUrl);
-    if (cached) {
-      return;
-    }
-
-    const response = await fetch(iconUrl);
-    if (response.ok) {
-      await cache.put(iconUrl, response);
-    }
-  } catch (err) {
-
   }
 })();
 
@@ -590,100 +567,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return val;
       }
     };
-    var setText = function (id, value, options) {
-      options = options || {};
-      var el = document.getElementById(id);
-      if (!el) return;
-      var formatted = value;
-      if (typeof options.formatter === "function")
-        formatted = options.formatter(value);
-      if (formatted == null) return;
-      var text = String(formatted).trim();
-      if (!text) return;
-      if (options.onlyIfEmpty && String(el.textContent || "").trim()) return;
-
-      if (options.preserveChildren) {
-        var elementChildren = Array.prototype.slice
-          .call(el.childNodes || [])
-          .filter(function (node) {
-            return node.nodeType === Node.ELEMENT_NODE;
-          });
-        el.textContent = text;
-        if (elementChildren.length) {
-          el.appendChild(document.createTextNode(" "));
-          elementChildren.forEach(function (child) {
-            el.appendChild(child);
-          });
-        }
-      } else {
-        el.textContent = text;
-      }
-    };
-
-    var EXTRA_MAPPINGS = [
-      { id: "lastName", key: "lastName", formatter: up },
-      { id: "gender", key: "gender", formatter: up },
-      { id: "fatherSurname", key: "fatherSurname", formatter: up },
-      { id: "motherSurname", key: "motherSurname", formatter: up },
-      { id: "placeOfBirth", key: "placeOfBirth", formatter: up },
-      { id: "address", key: "address", formatter: up },
-      { id: "postalcode", key: "postalcode" },
-      {
-        id: "registrationDate",
-        key: "registrationDate",
-        formatter: formatDateDots,
-      },
-    ];
-
-    var _renderingExtra = false;
-    var renderExtra = function () {
-      if (_renderingExtra) return;
-      _renderingExtra = true;
-      EXTRA_MAPPINGS.forEach(function (item) {
-        setText(item.id, localStorage.getItem(item.key), {
-          formatter: item.formatter,
-        });
-      });
-      _renderingExtra = false;
-    };
-
-    [
-      "display-name",
-      "display-surname",
-      "display-nationality",
-      "display-birthDate",
-      "display-pesel",
-      "idSeriesMain",
-      "expiryDateMain",
-      "issueDateMain",
-      "fathernameMain",
-      "mothernameMain",
-      "lastName",
-      "gender",
-      "fatherSurname",
-      "motherSurname",
-      "placeOfBirth",
-      "address",
-      "postalcode",
-      "registrationDate",
-    ].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = "Brak danych";
-    });
-
-    [
+    var profileFields = [
       { id: "display-name", key: "name", formatter: up },
       { id: "display-surname", key: "surname", formatter: up },
       { id: "display-nationality", key: "nationality", formatter: up },
       { id: "display-birthDate", key: "birthDate", formatter: formatDateDots },
       { id: "display-pesel", key: "pesel", formatter: up },
-    ].forEach(function (item) {
-      setText(item.id, localStorage.getItem(item.key), {
-        formatter: item.formatter,
-      });
-    });
-
-    [
       { id: "lastName", key: "lastName", formatter: up },
       { id: "gender", key: "gender", formatter: up },
       { id: "fatherSurname", key: "fatherSurname", formatter: up },
@@ -706,69 +595,44 @@ document.addEventListener("DOMContentLoaded", function () {
       { id: "issueDate", key: "do_issueDate", formatter: formatDateDots },
       { id: "fathername", key: "fathername", formatter: up },
       { id: "mothername", key: "mothername", formatter: up },
-    ].forEach(function (item) {
-      setText(item.id, localStorage.getItem(item.key), {
-        formatter: item.formatter,
-        preserveChildren: item.preserveChildren,
-      });
-    });
+      { id: "issuingAuthority", key: "do_issuingAuthority" },
+    ];
 
-    try {
-      renderExtra();
-      var extraContent = document.getElementById("extra-content");
-      if (extraContent && typeof MutationObserver !== "undefined") {
-        var mo = new MutationObserver(function (mutations) {
-          for (var i = 0; i < mutations.length; i++) {
-            var m = mutations[i];
-            if (
-              !_renderingExtra &&
-              m.type === "childList" &&
-              m.addedNodes &&
-              Array.prototype.some.call(m.addedNodes, function (n) {
-                return n && n.nodeType === Node.ELEMENT_NODE;
-              })
-            ) {
-              renderExtra();
-              break;
-            }
-          }
-        });
-        mo.observe(extraContent, { childList: true, subtree: false });
-      }
-      var extraToggle = document.getElementById("extra-toggle");
-      if (extraToggle) {
-        extraToggle.addEventListener("click", function () {
-          setTimeout(renderExtra, 0);
-        });
-      }
-    } catch (_) {}
-
-    var userDataRaw = localStorage.getItem("userProfileData");
-    if (userDataRaw) {
+    function renderProfile() {
+      var status = document.getElementById("profile-status");
+      var message = document.getElementById("profile-message");
+      status.hidden = false;
+      message.textContent = "Nie można odczytać pamięci przeglądarki. Zezwól na zapisywanie danych dla tej strony.";
+      var hasData = false;
+      var legacy = {};
       try {
-        var userData = JSON.parse(userDataRaw);
-        [
-          { id: "display-name", value: userData.name, formatter: up },
-          { id: "display-surname", value: userData.surname, formatter: up },
-          {
-            id: "display-nationality",
-            value: userData.nationality,
-            formatter: up,
-          },
-          {
-            id: "display-birthDate",
-            value: userData.birthDate,
-            formatter: formatDateDots,
-          },
-          { id: "display-pesel", value: userData.pesel, formatter: up },
-        ].forEach(function (item) {
-          setText(item.id, item.value, {
-            formatter: item.formatter,
-            onlyIfEmpty: true,
-          });
-        });
+        legacy = JSON.parse(localStorage.getItem("userProfileData")) || {};
       } catch (_) {}
+
+      profileFields.forEach(function (field) {
+        var el = document.getElementById(field.id);
+        if (!el) return;
+        var value = localStorage.getItem(field.key);
+        if (value === null && field.id.startsWith("display-")) {
+          value = legacy[field.key];
+        }
+        var text = field.formatter ? field.formatter(value) : value;
+        if (text) hasData = true;
+        el.textContent = text || "Brak danych";
+      });
+      status.hidden = hasData;
+      message.textContent = location.protocol === "file:"
+        ? "Ten plik nie widzi danych profilu. Uruchom Start-prototype.cmd z folderu projektu i zapisz dane w otwartym edytorze."
+        : "W tej przeglądarce nie ma danych mDowodu dla tego adresu.";
     }
+
+    renderProfile();
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) renderProfile();
+    });
+    window.addEventListener("storage", function (event) {
+      if (event.storageArea === localStorage) renderProfile();
+    });
   } catch (e) {}
 
   try {
@@ -960,32 +824,12 @@ const lo = document.querySelector("#extra-toggle");
 const content = document.querySelector("#extra-content");
 const arrow = document.querySelector("#extra-arrow");
 
-var contentinner = content ? content.innerHTML : "";
-
-let isOpen = false;
-if (content) content.innerHTML = "";
-
-if (arrow) {
-  arrow.src = "assets/icons/ab008_chevron_down.svg";
-}
-if (lo) lo.style.borderRadius = "12px";
-
-if (lo) {
+if (lo && content) {
   lo.addEventListener("click", function () {
-    isOpen = !isOpen;
-    if (isOpen) {
-      lo.style.borderRadius = "12px 12px 0px 0px";
-      if (content) content.innerHTML = contentinner;
-      if (arrow) {
-        arrow.src = "assets/icons/ab007_chevron_up.svg";
-      }
-    } else {
-      lo.style.borderRadius = "12px";
-      if (content) content.innerHTML = "";
-      if (arrow) {
-        arrow.src = "assets/icons/ab008_chevron_down.svg";
-      }
+    content.hidden = !content.hidden;
+    lo.style.borderRadius = content.hidden ? "12px" : "12px 12px 0px 0px";
+    if (arrow) {
+      arrow.style.transform = content.hidden ? "" : "rotate(180deg)";
     }
   });
 }
-

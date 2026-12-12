@@ -52,6 +52,10 @@
 
     <p class="czas" aria-live="polite">Czas: 00:28:19 15.06.2026</p>
 
+    <aside id="profile-status" role="status" style="padding: 12px 20px">
+      <span id="profile-message">Nie udało się wczytać profilu. Sprawdź, czy przeglądarka obsługuje JavaScript i czy folder js jest dostępny.</span>
+      <a href="profiledata.html" style="color: inherit; text-decoration: underline">Edytuj dane prototypu</a>
+    </aside>
     <main>
       <section id="lew">
         <div class="photo-container">
@@ -72,23 +76,23 @@
       </section>
       <section id="praw">
         <div class="cwel">
-          <span class="title" id="display-name">Franciszek</span>
+          <span class="title" id="display-name">Brak danych</span>
           <span class="description">Imię (Imiona)</span>
         </div>
         <div class="cwel">
-          <span class="title" id="display-surname">Andrukiewicz</span>
+          <span class="title" id="display-surname">Brak danych</span>
           <span class="description">Nazwisko</span>
         </div>
         <div class="cwel">
-          <span class="title" id="display-nationality">Polskie</span>
+          <span class="title" id="display-nationality">Brak danych</span>
           <span class="description">Obywatelstwo</span>
         </div>
         <div class="cwel">
-          <span class="title" id="display-birthDate">12.02.2008</span>
+          <span class="title" id="display-birthDate">Brak danych</span>
           <span class="description">Data urodzenia</span>
         </div>
         <div class="cwel">
-          <span class="title" id="display-pesel">08281658639</span>
+          <span class="title" id="display-pesel">Brak danych</span>
           <span class="description">Numer PESEL</span>
         </div>
       </section>
@@ -143,22 +147,22 @@
       <div class="divider"></div>
       <div class="row">
         <p class="info">Termin ważności mDowodu</p>
-        <p class="main" id="expiryDateMain">07.12.2028</p>
+        <p class="main" id="expiryDateMain">Brak danych</p>
       </div>
       <div class="divider"></div>
       <div class="row">
         <p class="info">Data wydania mDowodu</p>
-        <p class="main" id="issueDateMain">14.09.2026</p>
+        <p class="main" id="issueDateMain">Brak danych</p>
       </div>
       <div class="divider"></div>
       <div class="row">
         <p class="info">Imię ojca</p>
-        <p class="main" id="fathernameMain">Dariusz</p>
+        <p class="main" id="fathernameMain">Brak danych</p>
       </div>
       <div class="divider"></div>
       <div class="row">
         <p class="info">Imię matki</p>
-        <p class="main" id="mothernameMain">Bożena</p>
+        <p class="main" id="mothernameMain">Brak danych</p>
       </div>
     </section>
 
@@ -167,7 +171,47 @@
       <img id="extra-arrow" src="assets/icons/ab008_chevron_down.svg" alt="" style="width: 24px; height: 24px; transition: opacity 0.2s">
     </section>
 
-    <div id="extra-content"></div>
+    <div id="extra-content" class="details-card" hidden>
+      <div class="row">
+        <p class="info">Nazwisko rodowe</p>
+        <p class="main" id="lastName">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Płeć</p>
+        <p class="main" id="gender">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Nazwisko rodowe ojca</p>
+        <p class="main" id="fatherSurname">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Nazwisko rodowe matki</p>
+        <p class="main" id="motherSurname">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Miejsce urodzenia</p>
+        <p class="main" id="placeOfBirth">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Adres zameldowania na pobyt stały</p>
+        <p class="main" id="address">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Kod pocztowy</p>
+        <p class="main" id="postalcode">Brak danych</p>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <p class="info">Data zameldowania na pobyt stały</p>
+        <p class="main" id="registrationDate">Brak danych</p>
+      </div>
+    </div>
 
     <section>
       <a class="list-card" style="
